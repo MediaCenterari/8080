@@ -1,59 +1,44 @@
-<?php include 'admin/db.php'; ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pondok Pesantren Syekh Mahmud</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="header">
-        <div class="container">
-            <h1 class="logo">Pesantren Syekh Mahmud</h1>
-            <nav class="navbar">
-                <a href="index.php">Beranda</a>
-                <?php
-                    // Ambil halaman dinamis untuk navigasi
-                    $pages_result = $conn->query("SELECT slug, title FROM pages");
-                    while($page = $pages_result->fetch_assoc()) {
-                        echo '<a href="page.php?slug=' . $page['slug'] . '">' . htmlspecialchars($page['title']) . '</a>';
-                    }
-                ?>
-                 <a href="posts.php">Berita</a>
-            </nav>
+<?php include 'templates/header.php'; ?>
+
+<section class="hero-slider">
+    <div class="slide">
+        <img src="assets/images/slide1.jpg" alt="Slide 1">
+    </div>
+    <div class="slide">
+        <img src="assets/images/slide2.jpg" alt="Slide 2">
+    </div>
+    <div class="slide">
+        <img src="assets/images/slide3.jpg" alt="Slide 3">
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="feature-box">
+            <i class="fas fa-book"></i>
+            <h3>KURIKULUM</h3>
+            <p>Integrasi pendidikan diniyah dan formal dengan pendekatan tarbiyah islami untuk membentuk santri yang menguasai ilmu agama dan umum.</p>
         </div>
-    </header>
-
-    <main class="container">
-        <section class="hero">
-            <h2>Selamat Datang di Website Resmi</h2>
-            <p>Mencetak generasi Qur'ani yang berakhlak mulia dan berwawasan luas.</p>
-        </section>
-
-        <section class="latest-posts">
-            <h3>Berita Terbaru</h3>
-            <div class="posts-grid">
-                <?php
-                    $posts_result = $conn->query("SELECT * FROM posts ORDER BY created_at DESC LIMIT 3");
-                    while($post = $posts_result->fetch_assoc()) {
-                        echo '<article class="post-card">';
-                        echo '<h4><a href="post.php?id=' . $post['id'] . '">' . htmlspecialchars($post['title']) . '</a></h4>';
-                        // Tampilkan ringkasan konten, misal 150 karakter
-                        echo '<p>' . htmlspecialchars(substr($post['content'], 0, 150)) . '...</p>';
-                        echo '<a href="post.php?id=' . $post['id'] . '" class="read-more">Baca Selengkapnya</a>';
-                        echo '</article>';
-                    }
-                ?>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; <?php echo date("Y"); ?> Pondok Pesantren Syekh Mahmud. All Rights Reserved.</p>
+        <div class="feature-box">
+            <i class="fas fa-futbol"></i>
+            <h3>EKSTRAKULIKULER</h3>
+            <p>Pengembangan minat, bakat, dan keterampilan melalui berbagai aktivitas di luar jam pelajaran untuk melengkapi pembentukan karakter holistik.</p>
         </div>
-    </footer>
-</body>
-</html>
-<?php $conn->close(); ?>
+        <div class="feature-box">
+            <i class="fas fa-info-circle"></i>
+            <h3>Tentang Kami</h3>
+            <p>Perkenalan pondok pesantren, sejarah berdiri, visi misi, dan profil lengkap lembaga pendidikan Islam terpadu.</p>
+            <p>Pendiri Pondok Pesantren<br>Agus Samsi Munawar S.Hi.,M.Ap. <a href="#">Read More</a></p>
+            <p>ustad mahmud dimyati <a href="#">Read More</a></p>
+            <p>H. ujang muhamah alwi Penasehat Pondok Pesantren Syekh Mahmud</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-info">
+    <div class="container">
+        <p>PSMB Penerimaan Santri Murid Baru 081211807407 ponpessyekhmahmudsubang@gmail.com</p>
+    </div>
+</section>
+
+<?php include 'templates/footer.php'; ?>
